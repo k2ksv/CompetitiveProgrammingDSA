@@ -1,4 +1,5 @@
 {
+  "C_Cpp.errorSquiggles": "disabled"
   // Disables the pop-up suggestion box as you type
   // "editor.quickSuggestions": {
   //   "other": false,

@@ -1,7 +1,7 @@
 /**
  *    a LGM is just a NEWBIE who kept trying
  *                author: K2
- *        created: 18.07.2026 18:24:51
+ *        created: 20.08.2026 01:28:20
  **/
 
 #include <bits/stdc++.h>
@@ -54,10 +54,20 @@ QUICK TRICKS:
 */
 
 void Solve() {
-    int h; int w; cin >> h >> w;
-    w=w*10000;
-    int bmi = w/(h*h);
-    cout << (bmi>=25?"Yes":"No") << "\n";
+    int n;
+    if (!(cin >> n)) return;
+    vector<int> a(n);
+    for(auto &x: a) cin >> x;
+    int l = 0, r = n - 1;
+    while (l < r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] > a[r]) {
+            l = mid + 1;
+        } else {
+            r = mid;
+        }
+    }
+    cout << a[l] << "\n";
 }
 
 //int32_t main() {
@@ -74,11 +84,11 @@ int main() {
     auto _t0 = chrono::high_resolution_clock::now();
 #endif
 
-    // int t = 1;
-    // cin >> t;
-    // while (t--) { 
-    // }
-    Solve();
+    int t = 1;
+    cin >> t;
+    while (t--) { 
+        Solve();
+    }
 
 #ifdef LOCAL
     auto _t1 = chrono::high_resolution_clock::now();
