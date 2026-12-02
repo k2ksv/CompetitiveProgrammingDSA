@@ -18,25 +18,62 @@ auto randint(ll l, ll r) { return uniform_int_distribution<ll>(l,r)(rng); }
 const ll  INF = 2e18;
 const int MOD = 1e9 + 7;
 
-void Solve() {
+// void Solve() {
+//     int n; cin >> n;
+//     string s; cin >> s;
+//     int curr = 0;
+//     int mx = 0;
+//     int ok = 0;
+//     for (auto x : s){
+//         if (x == '#'){
+//             mx = max(mx, curr);
+//             curr = 0;
+//         } else {
+//             curr++;
+//             ok++;
+//         }
+//     }
+//     mx = max(mx, curr);
+//     if (mx > 2) cout << 2 << "\n";
+//     else cout << ok << "\n";
+// }
+
+void Solve(){
     int n; cin >> n;
     string s; cin >> s;
-    int curr = 0;
-    int mx = 0;
-    int ok = 0;
+    int mx = 0; int cur = 0; int total = 0;
     for (auto x : s){
         if (x == '#'){
-            mx = max(mx, curr);
-            curr = 0;
-        } else {
-            curr++;
-            ok++;
-        }
+            mx = max(mx, cur);
+            cur = 0;
+        }else{
+            cur++; total++;
+        }    
+        
     }
-    mx = max(mx, curr);
-    if (mx > 2) cout << 2 << "\n";
-    else cout << ok << "\n";
+    mx = max(mx, cur);
+    if(mx>2){
+        cout << 2 << "\n";
+    }else{
+        cout << total << "\n";
+    }
 }
+// if its not allow to shift water beyond # or wall
+// void Solve() {
+//     int n; cin >> n;
+//     string s; cin >> s;
+//     int ans = 0, cur = 0;
+//     for (char x : s) {
+//         if (x == '#') {
+//             ans += min(cur, 2);
+//             cur = 0;
+//         } else {
+//             cur++;
+//         }
+//     }
+//     ans += min(cur, 2);
+//     cout << ans << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

@@ -49,6 +49,13 @@ void Solve()
     cout << -1 << "\n";
 }
 
+void Solve (){
+    int n; int m; cin >> n; cin >> m;
+    string x; cin >> x;
+    string s; cin > s;
+                
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);

@@ -18,19 +18,32 @@ auto randint(ll l, ll r) { return uniform_int_distribution<ll>(l,r)(rng); }
 const ll  INF = 2e18;
 const int MOD = 1e9 + 7;
 
-void Solve() {
-    int n;
-    int x; 
-    cin >> n >> x;
-    int arr[n + 2]; 
-    arr[0] = 0;   
-    for(int i = 1; i <= n; i++){ 
-        cin >> arr[i];
-    }
-    arr[n + 1] = 2 * x - arr[n]; 
-    int ans = 0;
-    for(int i = 0; i <= n; i++){ 
-        ans = max(ans, arr[i + 1] - arr[i]); 
+// void Solve() {
+//     int n;
+//     int x; 
+//     cin >> n >> x;
+//     int arr[n + 2]; 
+//     arr[0] = 0;   
+//     for(int i = 1; i <= n; i++){ 
+//         cin >> arr[i];
+//     }
+//     arr[n + 1] = 2 * x - arr[n]; 
+//     int ans = 0;
+//     for(int i = 0; i <= n; i++){ 
+//         ans = max(ans, arr[i + 1] - arr[i]); 
+//     }
+//     cout << ans << "\n";
+// }
+
+
+
+void Solve (){
+    int n, x; cin >> n >> x;
+    vector<int> a(n);
+    for (auto& x : a) cin >> x;
+    int ans = max(a[0], 2 * (x - a[n - 1]));
+    for (int i = 1; i < n; i++) {
+        ans = max(ans, a[i] - a[i - 1]);
     }
     cout << ans << "\n";
 }

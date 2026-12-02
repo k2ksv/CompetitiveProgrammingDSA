@@ -18,14 +18,19 @@ auto randint(ll l, ll r) { return uniform_int_distribution<ll>(l,r)(rng); }
 const ll  INF = 2e18;
 const int MOD = 1e9 + 7;
 
-void Solve() {
-    int n;
-    cin >> n;
-    if (n % 3 == 0) {
-        cout << "Second\n";
-    } else {
-        cout << "First\n";
-    }
+// void Solve() {
+//     int n;
+//     cin >> n;
+//     if (n % 3 == 0) {
+//         cout << "Second\n";
+//     } else {
+//         cout << "First\n";
+//     }
+// }
+
+void Solve () {
+    int n; cin >> n;
+    cout << (n % 3 == 0 ? "Second\n" : "First\n");
 }
 
 int main() {

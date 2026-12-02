@@ -18,23 +18,53 @@ auto randint(ll l, ll r) { return uniform_int_distribution<ll>(l,r)(rng); }
 const ll  INF = 2e18;
 const int MOD = 1e9 + 7;
 
-void Solve() 
-{
-    int n; cin >> n;
+// void Solve() 
+// {
+//     int n; cin >> n;
     
-    map <int, int> mp;
-    for (int i = 0; i < n; i++){
-        int x; cin >> x;
-        mp[x]++;
+//     map <int, int> mp;
+//     for (int i = 0; i < n; i++){
+//         int x; cin >> x;
+//         mp[x]++;
+//     }
+//     for (auto [x, y] : mp){
+//         if (mp.size() == 1 || (mp.size() == 2 && y == (n / 2))){
+//             cout << "YES\n";
+//             return;
+//         }
+//     }
+//     cout << "NO\n";
+// }
+
+void Solve() {
+    int n; 
+    cin >> n;
+    
+    unordered_map<int, int> freq;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        freq[x]++;
     }
-    for (auto [x, y] : mp){
-        if (mp.size() == 1 || (mp.size() == 2 && y == (n / 2))){
+
+    if (freq.size() > 2) {
+        cout << "NO\n";
+    } 
+    else if (freq.size() == 1) {
+        cout << "YES\n";
+    } 
+    else if (freq.size() == 2) {
+        int count1 = freq.begin()->second;          
+        int count2 = next(freq.begin(), 1)->second;
+
+        if (abs(count1 - count2) < 2) {
             cout << "YES\n";
-            return;
+        } else {
+            cout << "NO\n";
         }
-    }
-    cout << "NO\n";
+    } 
 }
+
 
 int main() {
     ios::sync_with_stdio(false);
