@@ -18,6 +18,20 @@ auto randint(ll l, ll r) { return uniform_int_distribution<ll>(l,r)(rng); }
 const ll  INF = 2e18;
 const int MOD = 1e9 + 7;
 
+// void Solve() {
+//     int ans = 0;
+//     for (int i = 0; i < 10; i++) {
+//         for (int j = 0; j < 10; j++) {
+//             char c;
+//             cin >> c;
+//             if (c == 'X') {
+//                 ans += min({i + 1, 10 - i, j + 1, 10 - j});
+//             }
+//         }
+//     }
+//     cout << ans << "\n";
+// }
+
 void Solve() {
     int n = 10;
     

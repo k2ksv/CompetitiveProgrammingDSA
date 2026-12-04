@@ -35,25 +35,31 @@ const int ddy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 /*
 int x = INT_MIN    //Smallest Possible INTEGER
 */
+void Solve () {
+    int a, b, c; cin >> a >> b >> c;
+    if(c%2 == 1) a++;
+    if(a >= b + 1) cout << "First" << "\n";
+    else cout << "Second" << "\n";    
 
-void Solve() {
-    int a, b , c;
-    cin >> a >> b >> c;
-
-    if(c%2==0){
-        if(b >= a){
-            cout << "Second" << "\n";
-        }else{
-            cout << "First" << "\n";
-        }
-    }else{
-        if(a >= b){
-            cout << "First" << "\n";
-        }else{
-            cout << "Second" << "\n";
-        }
-    }
 }
+// void Solve() {
+//     int a, b , c;
+//     cin >> a >> b >> c;
+
+//     if(c%2==0){
+//         if(b >= a){
+//             cout << "Second" << "\n";
+//         }else{
+//             cout << "First" << "\n";
+//         }
+//     }else{
+//         if(a >= b){
+//             cout << "First" << "\n";
+//         }else{
+//             cout << "Second" << "\n";
+//         }
+//     }
+// }
 
 int main() {
     ios::sync_with_stdio(false);

@@ -38,19 +38,40 @@ int x = INT_MIN    //Smallest Possible INTEGER
 
 void Solve() {
     int n; cin >> n;
-    vector <int> a(n);
-    for (auto &x : a) cin >> x;
-    vector <int> b;
-    b.push_back(a[0]);
-    for (int i = 1; i < n; i++) {
-        if (a[i - 1] != 1)
-        b.push_back(1);
-        b.push_back(a[i]);
+    vector<int> b(n);
+    for(auto& x: b) cin >> x;
+    vector<int> a; 
+    a.push_back(b[0]);
+    for(int i = 1; i < n; i++) {
+        if(b[i] < a.back()){
+            a.push_back(1);
+            a.push_back(b[i]);
+        }else{
+            a.push_back(b[i]);
+        }
     }
-    cout << b.size() << "\n";
-    for (auto x : b) cout << x << " ";
+    cout << a.size() << "\n";
+    for(int i = 0; i < a.size(); i++){
+        cout << a[i] << " ";
+    }
     cout << "\n";
 }
+
+// void Solve() {
+//     int n; cin >> n;
+//     vector <int> a(n);
+//     for (auto &x : a) cin >> x;
+//     vector <int> b;
+//     b.push_back(a[0]);
+//     for (int i = 1; i < n; i++) {
+//         if (a[i - 1] != 1)
+//         b.push_back(1);
+//         b.push_back(a[i]);
+//     }
+//     cout << b.size() << "\n";
+//     for (auto x : b) cout << x << " ";
+//     cout << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);
