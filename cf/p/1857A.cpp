@@ -39,19 +39,39 @@ int x = INT_MIN    //Smallest Possible INTEGER
 void Solve() {
     int n; cin >> n;
     vector<int> a(n);
-    int sum = 0;
+    for(auto& x : a) cin >> x;
 
-    for(auto &x : a){
-        cin >> x;
-        sum+= x;
+    int c = 0;
+    for(int i = 0; i < n; i++) {
+        if(a[i] % 2 == 1) {
+            c++;
+        }
+
     }
-
-    if(sum % 2 == 0){
-        cout << "YES" << "\n";
-    }else{
+    if(c%2 == 1){
         cout << "NO" << "\n";
+    }else{
+        cout << "YES" << "\n";
     }
+
 }
+
+// void Solve() {
+//     int n; cin >> n;
+//     vector<int> a(n);
+//     int sum = 0;
+
+//     for(auto &x : a){
+//         cin >> x;
+//         sum+= x;
+//     }
+
+//     if(sum % 2 == 0){
+//         cout << "YES" << "\n";
+//     }else{
+//         cout << "NO" << "\n";
+//     }
+// }
 
 int main() {
     ios::sync_with_stdio(false);
