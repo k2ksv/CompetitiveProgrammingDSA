@@ -282,18 +282,17 @@ vi pFunc(const string& str) {
 void solve() {
     int n; cin >> n;
     vll a(n);
-    ll total = 0;
+    ll T = 0;
     for (auto& x : a) {
-        cin >> x; 
-        total += x;
+        cin >> x;
+        T += x;
     }
-    map<ll, ll> cnt;
+    map<ll, ll> cnt; 
     ll pref = a[0], ans = 0;
     cnt[pref]++;
-
     for (int j = 1; j < n - 1; j++) {
         pref += a[j];
-        ll d = total + 1 - pref;
+        long long d = T + 1 - pref;
         if (d == 0) {
             if (pref == 0) ans += j;
         } else if (pref % d == 0) {
@@ -301,6 +300,7 @@ void solve() {
         }
         cnt[pref]++;
     }
+
     cout << ans << "\n";
 }
 
