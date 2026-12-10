@@ -37,24 +37,41 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
+
 void Solve() {
-    int n; 
-    cin >> n; 
-    string s;
-    cin >> s;
-
-    int count = 0;
-
-    for(int i = 0; i < n / 2; i++) {
-        if(s[i] != s[n - 1 - i]) {
-            count++;
-        } 
+    int n; cin >> n;
+    string a; cin >> a;
+    int cnt = 0;
+    for(int i = 0; i < n/2; i++){
+        if(a[i] != a[n-1-i]) {
+            cnt++;
+        }
         else {
             break;
         }
     }
-    cout << n - 2 * count << "\n";
+    cout <<n - 2 * cnt << "\n";
 }
+
+
+// void Solve() {
+//     int n; 
+//     cin >> n; 
+//     string s;
+//     cin >> s;
+
+//     int count = 0;
+
+//     for(int i = 0; i < n / 2; i++) {
+//         if(s[i] != s[n - 1 - i]) {
+//             count++;
+//         } 
+//         else {
+//             break;
+//         }
+//     }
+//     cout << n - 2 * count << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

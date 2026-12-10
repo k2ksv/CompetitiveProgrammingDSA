@@ -37,18 +37,28 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
+void Solve () {
     int n; cin >> n;
-
-    vector<int> aaa(n);
-    for(auto &x : aaa) cin >> x;
-
-    for(int i = 0 ; i < n; i++){
-        cout << n + 1 - aaa[i] << " ";
+    vector<int> a(n);
+    for(auto& x : a) cin >> x;
+    for(int i = 0; i < n; i++){
+        cout << (n+1) - a[i] << " ";
     }
     cout << "\n";
-    
 }
+
+// void Solve() {
+//     int n; cin >> n;
+
+//     vector<int> aaa(n);
+//     for(auto &x : aaa) cin >> x;
+
+//     for(int i = 0 ; i < n; i++){
+//         cout << n + 1 - aaa[i] << " ";
+//     }
+//     cout << "\n";
+    
+// }
 
 int main() {
     ios::sync_with_stdio(false);

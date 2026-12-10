@@ -37,30 +37,51 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int n;
-    cin >> n;
-    int pos = 0, neg = 0;
+void Solve () {
+    int n; cin >> n;
+    vector<int> a(n);
+    for(auto& x : a) cin >> x;
+
+    int neg = 0; int pos = 0;
+
     for (int i = 0; i < n; i++) {
-        int x;
-        cin >> x;
-        if (x == 1) {
+        if(a[i] == 1) {
             pos++;
-        } else {
-            neg++;
-        }
+        }else neg++;
     }
-    int ops = 0;
-    while (neg > pos) {
-        neg--;
-        pos++;
-        ops++;
+    int ans = 0;
+    while(pos<neg) {
+        neg--; pos++; ans++;
     }
-    if (neg % 2 != 0) {
-        ops++;
-    }
-    cout << ops << "\n";
+    if(neg % 2 == 0){} 
+    else ans++;
+    cout << ans << "\n";
 }
+
+// void Solve() {
+//     int n;
+//     cin >> n;
+//     int pos = 0, neg = 0;
+//     for (int i = 0; i < n; i++) {
+//         int x;
+//         cin >> x;
+//         if (x == 1) {
+//             pos++;
+//         } else {
+//             neg++;
+//         }
+//     }
+//     int ops = 0;
+//     while (neg > pos) {
+//         neg--;
+//         pos++;
+//         ops++;
+//     }
+//     if (neg % 2 != 0) {
+//         ops++;
+//     }
+//     cout << ops << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

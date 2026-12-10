@@ -37,24 +37,51 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-    }
-    if (a[0] == a[n - 1]) {
-        cout << "NO\n";
-        return;
-    }
-    cout << "YES\n";
-    cout << a[n - 1] << " " << a[0];
-    for (int i = n - 2; i >= 1; i--) {
-        cout << " " << a[i];
-    }
-    cout << "\n";
-}
+// void Solve() {
+//     int n; cin >> n;
+//     vector<int> a(n);
+//     for(int& x : a) cin >> x;
+
+//     sort(a.begin(), a.end());
+//     for(int i = 1; i < n; i++) {
+//         int sum = 0;
+//         for (int j = 0; j < i; j++) {
+//             for(int k = j; k < i; k++) {
+//                 sum = sum + a[k];
+//             }
+//         }
+//         if(sum == a[i]) {
+//             cout << "YES" << "\n";
+//             for(int i = 0; i < n; i++) {
+//                 cout << a[i] << " ";
+//             }
+//             cout << "\n";
+//             return;
+//         }else {
+//             cout << "NO" << "\n";
+//         }
+//     }
+// }
+
+
+// void Solve() {
+//     int n;
+//     cin >> n;
+//     vector<int> a(n);
+//     for (int i = 0; i < n; i++) {
+//         cin >> a[i];
+//     }
+//     if (a[0] == a[n - 1]) {
+//         cout << "NO\n";
+//         return;
+//     }
+//     cout << "YES\n";
+//     cout << a[n - 1] << " " << a[0];
+//     for (int i = n - 2; i >= 1; i--) {
+//         cout << " " << a[i];
+//     }
+//     cout << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

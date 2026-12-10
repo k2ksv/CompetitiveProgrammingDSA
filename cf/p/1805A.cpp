@@ -38,26 +38,42 @@ int x = INT_MAX    //Largest Possible INTEGER
 */
 
 void Solve() {
-    int n;
-    cin >> n;
-    
-    int totalXor = 0;
+    int n; cin >> n;
+    vector<int> a(n);
+    for (auto& x : a) cin >> x;
+
+    int ans = 0;
     for (int i = 0; i < n; i++) {
-        int a;
-        cin >> a;
-        totalXor ^= a; 
+        ans ^= a[i];
     }
-    if (n % 2 != 0) {
-        cout << totalXor << "\n";
-    } 
-    else {
-        if (totalXor == 0) {
-            cout << 0 << "\n"; 
-        } else {
-            cout << -1 << "\n"; 
-        }
+    if (n % 2 == 1) {
+        cout << ans << "\n";
+    } else {
+        cout << (ans == 0 ? 0 : -1) << "\n";
     }
 }
+
+// void Solve() {
+//     int n;
+//     cin >> n;
+    
+//     int totalXor = 0;
+//     for (int i = 0; i < n; i++) {
+//         int a;
+//         cin >> a;
+//         totalXor ^= a; 
+//     }
+//     if (n % 2 != 0) {
+//         cout << totalXor << "\n";
+//     } 
+//     else {
+//         if (totalXor == 0) {
+//             cout << 0 << "\n"; 
+//         } else {
+//             cout << -1 << "\n"; 
+//         }
+//     }
+// }
 
 int main() {
     ios::sync_with_stdio(false);

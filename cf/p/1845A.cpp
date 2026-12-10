@@ -37,59 +37,107 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int n, k, x;
-    cin >> n >> k >> x;
-    
+void Solve()
+{
+    int n; int k; int x; cin >> n; cin >> k; cin >> x;
+
+    if(k == 1) {
+        cout << "NO\n"; return;
+    }
+
     if (x != 1){
-        cout << "YES\n";
+        cout << "YES" << "\n";
         cout << n << "\n";
-        while (n--) cout << 1 << " ";
-        cout << "\n";
-        return;
+        for (int i = 1; i <= n; i++) {
+            cout << 1 << " ";
+        }
+        cout << "\n"; return;
     }
-    if (n == 1 || k == 1){
-        cout << "NO\n";
-        return;
-    }
-    
-    if (k == 2){
-        if (n % 2 == 0){
-            cout << "YES\n";
-            cout << n / 2 << "\n";
-            while (n--){
-                cout << 2 << " ";
-                n--;
+    if(k == 2 && x == 1) {
+        if(n % 2 == 1) {
+            cout << "NO" << "\n"; return;
+        }
+        else {
+            cout << "YES" << "\n";
+            cout << n/2 << "\n";
+            while(n>=2){
+                cout << 2 << " "; n=n-2;
             }
             cout << "\n";
-            return;
-        } else {
-            cout << "No\n";
             return;
         }
+
     }
-    
-    if (n % 2 == 0){
+    else {
         cout << "YES\n";
-            cout << n / 2 << "\n";
-            while (n--){
-                cout << 2 << " ";
-                n--;
-            }
-            cout << "\n";
-            return;
-    } else {
-        cout << "YES\n";
-        cout << n/2 << "\n";
-        cout << 3 << " ";
-        n -= 3;
-        while (n--){
+        cout << n / 2 << "\n";
+        if (n % 2 == 1) {
+            cout << 3 << " ";
+            n = n - 3;
+        }
+        while (n >= 2) {
             cout << 2 << " ";
-            n--;
+            n = n - 2;
         }
         cout << "\n";
+        return;
     }
 }
+
+
+// void Solve() {
+//     int n, k, x;
+//     cin >> n >> k >> x;
+    
+//     if (x != 1){
+//         cout << "YES\n";
+//         cout << n << "\n";
+//         while (n--) cout << 1 << " ";
+//         cout << "\n";
+//         return;
+//     }
+//     if (n == 1 || k == 1){
+//         cout << "NO\n";
+//         return;
+//     }
+    
+//     if (k == 2){
+//         if (n % 2 == 0){
+//             cout << "YES\n";
+//             cout << n / 2 << "\n";
+//             while (n--){
+//                 cout << 2 << " ";
+//                 n--;
+//             }
+//             cout << "\n";
+//             return;
+//         } else {
+//             cout << "No\n";
+//             return;
+//         }
+//     }
+    
+//     if (n % 2 == 0){
+//         cout << "YES\n";
+//             cout << n / 2 << "\n";
+//             while (n--){
+//                 cout << 2 << " ";
+//                 n--;
+//             }
+//             cout << "\n";
+//             return;
+//     } else {
+//         cout << "YES\n";
+//         cout << n/2 << "\n";
+//         cout << 3 << " ";
+//         n -= 3;
+//         while (n--){
+//             cout << 2 << " ";
+//             n--;
+//         }
+//         cout << "\n";
+//     }
+// }
 
 int main() {
     ios::sync_with_stdio(false);

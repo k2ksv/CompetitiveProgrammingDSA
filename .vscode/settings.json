@@ -1,5 +1,5 @@
 {
-  "C_Cpp.errorSquiggles": "enabled"
+  "C_Cpp.errorSquiggles": "enabled",
   // Disables the pop-up suggestion box as you type
   // "editor.quickSuggestions": {
   //   "other": false,
@@ -25,6 +25,11 @@
 
 
   
-  
+  // "terminal.integrated.tabs.enabled": false,
+  // "terminal.integrated.tabs.showActions": "never",
+  // "terminal.integrated.showExitAlert": false,
+  // "terminal.integrated.enablePersistentSessions": false,
+  // "workbench.panel.showTabs": false,
+  // "workbench.editor.showTabs": "none"
 
 }

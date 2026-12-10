@@ -40,16 +40,27 @@ int x = INT_MAX    //Largest Possible INTEGER
 void Solve() {
     long long n, k;
     cin >> n >> k;
-    if (n % 2 == 0) {
-        cout << "YES\n";
-    } 
-    else if (k % 2 != 0) {
-        cout << "YES\n";
-    } 
-    else {
+    if ((n == 1 && k != 1) || (n % 2 == 1 && k % 2 == 0)) {
         cout << "NO\n";
+        return;
+    } else {
+        cout << "YES\n";
     }
 }
+
+// void Solve() {
+//     long long n, k;
+//     cin >> n >> k;
+//     if (n % 2 == 0) {
+//         cout << "YES\n";
+//     } 
+//     else if (k % 2 != 0) {
+//         cout << "YES\n";
+//     } 
+//     else {
+//         cout << "NO\n";
+//     }
+// }
 
 int main() {
     ios::sync_with_stdio(false);

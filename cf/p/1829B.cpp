@@ -39,19 +39,35 @@ int x = INT_MAX    //Largest Possible INTEGER
 
 void Solve() {
     int n; cin >> n;
-        
-    int cnt = 0, ans = 0;
-    while(n--){
-        int x; cin >> x;
-        
-        if (x == 0) cnt++;
+    int ans = 0;
+    int cnt = 0;
+    for(int i = 0; i < n; i++){
+        int x; 
+        cin >> x;
+        if(x==0){
+            cnt++;
+        }
         else cnt = 0;
-        
-        ans = max(ans, cnt);
+        ans = max(cnt, ans);
     }
-    
     cout << ans << "\n";
 }
+
+// void Solve() {
+//     int n; cin >> n;
+        
+//     int cnt = 0, ans = 0;
+//     while(n--){
+//         int x; cin >> x;
+        
+//         if (x == 0) cnt++;
+//         else cnt = 0;
+        
+//         ans = max(ans, cnt);
+//     }
+    
+//     cout << ans << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

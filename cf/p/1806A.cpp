@@ -37,21 +37,31 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int a, b, c, d;
-    cin >> a >> b >> c >> d;
-    
-    a -= b;
-    c -= d;
-    
-    if (a < c || b > d) {
-        cout << -1 << "\n";
-        return;
-    }
-    
-    int ans = (a - c) + (d - b);
-    cout << ans << "\n";
+
+void Solve () {
+    int a, b, c, d; cin >> a >> b >> c >> d;
+    c = c-a; d=d-b;
+    if(d>=c && d>=0) {
+        cout << 2*d-c << "\n";
+    }else cout << -1 << "\n";
 }
+
+
+// void Solve() {
+//     int a, b, c, d;
+//     cin >> a >> b >> c >> d;
+    
+//     a -= b;
+//     c -= d;
+    
+//     if (a < c || b > d) {
+//         cout << -1 << "\n";
+//         return;
+//     }
+    
+//     int ans = (a - c) + (d - b);
+//     cout << ans << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

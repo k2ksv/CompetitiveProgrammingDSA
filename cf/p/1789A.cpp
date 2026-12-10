@@ -37,22 +37,33 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
+long long Gcd(long long x, long long y) {
+    while (y != 0) {
+        long long rem = x % y;
+        x = y;
+        y = rem;
+    }
+    return x;
+}
+
 void Solve() {
     int n;
     cin >> n;
-    
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
+
+    vector<long long> a(n);
+    for (long long& x : a) {
+        cin >> x;
     }
+
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
-            if (std::gcd(a[i], a[j]) <= 2) {
+            if (Gcd(a[i], a[j]) <= 2) {
                 cout << "Yes\n";
                 return;
             }
         }
     }
+
     cout << "No\n";
 }
 

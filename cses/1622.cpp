@@ -7,7 +7,6 @@ int main() {
     string s; 
     if(!(cin >> s)) return 0;
     sort(s.begin(), s.end());
-
     vector<string> per;
 
     do{
