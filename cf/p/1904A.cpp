@@ -38,26 +38,57 @@ int x = INT_MAX    //Largest Possible INTEGER
 */
 
 void Solve() {
+    void solve() {
     int a, b;
     cin >> a >> b;
-    int xK, yK, xQ, yQ;
-    cin >> xK >> yK >> xQ >> yQ;
-    int dx[] = {a, a, -a, -a, b, b, -b, -b};
-    int dy[] = {b, -b, b, -b, a, -a, a, -a};
-    set<pair<int, int>> KA;
-    set<pair<int, int>> QA;
-    for (int i = 0; i < 8; i++) {
-        KA.insert({xK + dx[i], yK + dy[i]});
-        QA.insert({xQ + dx[i], yQ + dy[i]});
-    }
-    int forks = 0;
-    for (auto cell : KA) {
-        if (QA.count(cell)) {
-            forks++;
+    
+    int xK, yK;
+    cin >> xK >> yK;
+    
+    int xQ, yQ;
+    cin >> xQ >> yQ;
+    
+    int ans = 0;
+
+
+    for (auto [x, y] : {make_pair(a, b), {b, a}, {-a, b}, {-b, a}, {a, -b}, {b, -a}, {-a, -b}, {-b, -a}}) {
+        int u = xK + x - xQ;
+        int v = yK + y - yQ;
+        u = std::abs(u);
+        v = std::abs(v);
+        if ((u == a && v == b) || (u == b && v == a)) {
+            ans++;
         }
     }
-    cout << forks << "\n";
+    if (a == b) {
+        ans /= 2;
+    }
+    std::cout << ans << "\n";
 }
+
+
+
+// void Solve() {
+//     int a, b;
+//     cin >> a >> b;
+//     int xK, yK, xQ, yQ;
+//     cin >> xK >> yK >> xQ >> yQ;
+//     int dx[] = {a, a, -a, -a, b, b, -b, -b};
+//     int dy[] = {b, -b, b, -b, a, -a, a, -a};
+//     set<pair<int, int>> KA;
+//     set<pair<int, int>> QA;
+//     for (int i = 0; i < 8; i++) {
+//         KA.insert({xK + dx[i], yK + dy[i]});
+//         QA.insert({xQ + dx[i], yQ + dy[i]});
+//     }
+//     int forks = 0;
+//     for (auto cell : KA) {
+//         if (QA.count(cell)) {
+//             forks++;
+//         }
+//     }
+//     cout << forks << "\n";
+// }
 
 int main() {
     ios::sync_with_stdio(false);

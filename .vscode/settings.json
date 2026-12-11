@@ -31,5 +31,9 @@
   // "terminal.integrated.enablePersistentSessions": false,
   // "workbench.panel.showTabs": false,
   // "workbench.editor.showTabs": "none"
-
+  
+  
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.highlightActiveBracketPair": true,
+  
 }

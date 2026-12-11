@@ -38,27 +38,47 @@ int x = INT_MAX    //Largest Possible INTEGER
 */
 
 void Solve() {
-    int n, k;
-    cin >> n >> k;
-    
-    string s;
-    cin >> s;
-    vector<int> freq(26, 0);
-    for (char c : s) {
-        freq[c - 'a']++;
+    int n, k; cin >> n >> k;
+    string s; cin >> s;
+
+    map<char, int> mp;
+    for(int i = 0; i < n; i++) {
+        mp[s[i]]++;
     }
-    
-    int odd_count = 0;
-    for (int i = 0; i < 26; i++) {
-        if (freq[i] % 2 != 0) {
-            odd_count++;
+    int oc = 0;
+    for (auto it = mp.begin(); it != mp.end(); it++) {
+        if (it->second & 1) {
+            oc++;
         }
     }
-    if (k >= odd_count - 1) {
-        cout << "YES\n";
-    } else {
+    if(oc > k + 1) {
         cout << "NO\n";
     }
+    else cout << "YES\n";
+}
+
+// void Solve() {
+//     int n, k;
+//     cin >> n >> k;
+    
+//     string s;
+//     cin >> s;
+//     vector<int> freq(26, 0);
+//     for (char c : s) {
+//         freq[c - 'a']++;
+//     }
+    
+//     int odd_count = 0;
+//     for (int i = 0; i < 26; i++) {
+//         if (freq[i] % 2 != 0) {
+//             odd_count++;
+//         }
+//     }
+//     if (k >= odd_count - 1) {
+//         cout << "YES\n";
+//     } else {
+//         cout << "NO\n";
+//     }
 
     // int N, K; cin >> N >> K;
 	// std::array<int, 26> cnt; cnt.fill(0);
@@ -67,7 +87,6 @@ void Solve() {
 	// int num_odd = 0;
 	// for (int a : cnt) num_odd += a;
 	// cout << (K < num_odd - 1 ? "NO" : "YES") << '\n';
-}
 
 int main() {
     ios::sync_with_stdio(false);

@@ -39,19 +39,36 @@ int x = INT_MAX    //Largest Possible INTEGER
 */
 
 void Solve() {
-    ll a, b, n;
+    ll a, b; int n;
     cin >> a >> b >> n;
-    
-    ll tt = b;
-    
-    for (int i = 0; i < n; i++) {
-        ll x;
-        cin >> x;
-        tt += min(x, a - 1);
+    vector<ll> x(n); 
+    for(ll &k : x) cin >> k;
+    ll sum = b;
+    for(int i = 0; i < n; i++) {
+        if(x[i] >= a) {
+            x[i] = a - 1;
+        }
+        sum += x[i];
+
     }
-    
-    cout << tt << "\n";
+    cout << sum << "\n";
 }
+
+
+// void Solve() {
+//     ll a, b, n;
+//     cin >> a >> b >> n;
+    
+//     ll tt = b;
+    
+//     for (int i = 0; i < n; i++) {
+//         ll x;
+//         cin >> x;
+//         tt += min(x, a - 1);
+//     }
+    
+//     cout << tt << "\n";
+// }
 
 //int32_t main() {
 int main() {
