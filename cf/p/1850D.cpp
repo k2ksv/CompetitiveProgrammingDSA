@@ -38,27 +38,47 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int n, k;
-    cin >> n >> k;
-    
+void Solve () {
+    ll n; ll k; cin >> n >> k;
     vector<int> a(n);
-    for(int i = 0; i < n; i++) {
-        cin >> a[i];
-    }
+    for(int &x : a) cin >> x;
+
     sort(a.begin(), a.end());
-    int mxcnt = 1;
-    int cnt = 1;
+
+    int mx = 1;
+    int cr = 1;
     for(int i = 1; i < n; i++) {
-        if(a[i] - a[i - 1] <= k) {
-            cnt++;
-        } else {
-            cnt = 1;
+        if(a[i] - a[i-1] <= k){
+            cr++;
+            mx = max(cr, mx);
         }
-        mxcnt = max(mxcnt, cnt);
+        else cr = 1;
     }
-    cout << n - mxcnt << "\n";
+    cout << n - mx << "\n";
 }
+
+
+// void Solve() {
+//     int n, k;
+//     cin >> n >> k;
+    
+//     vector<int> a(n);
+//     for(int i = 0; i < n; i++) {
+//         cin >> a[i];
+//     }
+//     sort(a.begin(), a.end());
+//     int mxcnt = 1;
+//     int cnt = 1;
+//     for(int i = 1; i < n; i++) {
+//         if(a[i] - a[i - 1] <= k) {
+//             cnt++;
+//         } else {
+//             cnt = 1;
+//         }
+//         mxcnt = max(mxcnt, cnt);
+//     }
+//     cout << n - mxcnt << "\n";
+// }
 
 //int32_t main() {
 int main() {

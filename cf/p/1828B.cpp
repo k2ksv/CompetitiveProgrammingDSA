@@ -39,22 +39,34 @@ int x = INT_MAX    //Largest Possible INTEGER
 */
 
 void Solve() {
-    int n;
-    cin >> n;
-    
-    int mx = 0;
-    
-    for (int i = 1; i <= n; i++) {
-        int p;
-        cin >> p;
-        int d = abs(p - i);
-        if (d > 0) {
-            mx = std::gcd(mx, d);
-        }
+    int n; cin >> n;
+    vector <int> a(n);
+    for (auto &i : a) cin >> i;
+    int gc = 0;
+    for (int i = 0; i < n; i++){
+        gc = std::gcd(gc, abs(a[i] - i - 1));
     }
     
-    cout << mx << "\n";
+    cout << gc << "\n";
 }
+
+// void Solve() {
+//     int n;
+//     cin >> n;
+    
+//     int mx = 0;
+    
+//     for (int i = 1; i <= n; i++) {
+//         int p;
+//         cin >> p;
+//         int d = abs(p - i);
+//         if (d > 0) {
+//             mx = std::gcd(mx, d);
+//         }
+//     }
+    
+//     cout << mx << "\n";
+// }
 
 //int32_t main() {
 int main() {

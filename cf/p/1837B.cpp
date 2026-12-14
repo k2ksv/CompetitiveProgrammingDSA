@@ -37,25 +37,36 @@ const int MOD = 1e9 + 7;
 int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
-
-void Solve() {
+void Solve () {
     int n; cin >> n;
-    
     string s; cin >> s;
-    
-    int cnt = 1;
     int ans = 0;
-    for (int i = 1; i < n; i++){
-        if (s[i] == s[i - 1]) cnt++;
-        else {
-            ans = max(ans, cnt);
-            cnt = 1;
+    for(int i = 0, j = 0; i < n; i = j) {
+        while (j < n && s[i] == s[j]) {
+            j++;
         }
+        ans = max(ans, j - i);
     }
-    ans = max(ans, cnt);
-    
     cout << ans + 1 << "\n";
 }
+// void Solve() {
+//     int n; cin >> n;
+    
+//     string s; cin >> s;
+    
+//     int cnt = 1;
+//     int ans = 0;
+//     for (int i = 1; i < n; i++){
+//         if (s[i] == s[i - 1]) cnt++;
+//         else {
+//             ans = max(ans, cnt);
+//             cnt = 1;
+//         }
+//     }
+//     ans = max(ans, cnt);
+    
+//     cout << ans + 1 << "\n";
+// }
 
 //int32_t main() {
 int main() {

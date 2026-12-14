@@ -1,10 +1,6 @@
 {
   "version": "2.0.0",
   "tasks": [
-
-    // ── 1. Ctrl+Shift+B — interactive terminal run ────────────────────────
-    // -DONLINE_JUDGE disables freopen so you type input directly
-    // -DLOCAL enables timing block in template
     {
       "label": "Run (Terminal)",
       "type": "shell",
@@ -13,7 +9,7 @@
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": "$gcc",
+      "problemMatcher": [],
       "presentation": {
         "clear": true,
         "reveal": "always",
@@ -22,15 +18,12 @@
         "focus": false
       }
     },
-
-    // ── 2. F9 — read from input.txt, write to output.txt ─────────────────
-    // NO -DONLINE_JUDGE so freopen stays active
     {
       "label": "Run (File I/O)",
       "type": "shell",
       "command": "touch input.txt output.txt && g++ -std=c++23 -O2 -Wall -Wextra -Wshadow -Wno-unused-result -DLOCAL \"${file}\" -o \"/tmp/${fileBasenameNoExtension}\" && \"/tmp/${fileBasenameNoExtension}\"",
       "group": "build",
-      "problemMatcher": "$gcc",
+      "problemMatcher": [],
       "presentation": {
         "clear": true,
         "reveal": "always",
@@ -39,16 +32,12 @@
         "focus": false
       }
     },
-
-    // ── 3. F10 — run + diff output vs expected ────────────────────────────
-    // printf fixes \n rendering in zsh (echo -e is unreliable)
-    // diff -wB ignores whitespace and blank-line differences
     {
       "label": "Run & Check (Expected)",
       "type": "shell",
       "command": "touch input.txt output.txt expected.txt && g++ -std=c++23 -O2 -Wall -Wextra -Wshadow -Wno-unused-result -DLOCAL \"${file}\" -o \"/tmp/${fileBasenameNoExtension}\" && \"/tmp/${fileBasenameNoExtension}\" && printf '\\n--- CHECKER RESULT ---\\n' && (diff -wB --color=always output.txt expected.txt && printf 'AC: ALL MATCH\\n' || printf 'WA: MISMATCH FOUND\\n')",
       "group": "build",
-      "problemMatcher": "$gcc",
+      "problemMatcher": [],
       "presentation": {
         "clear": true,
         "reveal": "always",
@@ -57,17 +46,12 @@
         "focus": true
       }
     },
-
-    // ── 4. F8 — debug build with sanitizers ───────────────────────────────
-    // Catches out-of-bounds, overflow, UB, uninitialized reads before the judge does
-    // -D_GLIBCXX_DEBUG adds bounds checks on vector[], front() on empty, etc.
-    // Slower than -O2, so use it for debugging, not timing
     {
       "label": "Run (Debug + Sanitizers)",
       "type": "shell",
       "command": "g++ -std=c++23 -g -O1 -Wall -Wextra -Wshadow -Wno-unused-result -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -D_GLIBCXX_DEBUG -DLOCAL \"${file}\" -o \"/tmp/${fileBasenameNoExtension}_dbg\" && \"/tmp/${fileBasenameNoExtension}_dbg\"",
       "group": "build",
-      "problemMatcher": "$gcc",
+      "problemMatcher": [],
       "presentation": {
         "clear": true,
         "reveal": "always",
@@ -76,6 +60,5 @@
         "focus": true
       }
     }
-
   ]
 }

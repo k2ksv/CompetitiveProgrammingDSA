@@ -38,24 +38,54 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
+
+
 void Solve() {
     int n; cin >> n;
-    vector<int> a(n);
+    vector<int> a; 
     for (int i = 0; i < n; i++) {
-      cin >> a[i];
+        cin >> a[i];
     }
-    int ans = a[n - 1] - a[0];
+    int ans = a[n-1] - a[0];
     for (int i = 0; i < n - 1; i++) {
-      ans = max(ans, a[i] - a[i + 1]);
+        ans = max(ans, a[i] - a[i + 1]);
     }
-    for (int i = 1; i < n; i++) {
-      ans = max(ans, a[i] - a[0]);
+    for (int i = 0; i < n; i++) {
+        ans = max(ans, a[i] - a[0]);
     }
     for (int i = 0; i < n - 1; i++) {
-      ans = max(ans, a[n - 1] - a[i]);
+        ans = max(ans, a[n - 1] - a[i]);
     }
-    cout << ans << '\n';
+    cout << ans << "\n";
 }
+
+
+
+
+
+
+
+
+
+
+// void Solve() {
+//     int n; cin >> n;
+//     vector<int> a(n);
+//     for (int i = 0; i < n; i++) {
+//       cin >> a[i];
+//     }
+//     int ans = a[n - 1] - a[0];
+//     for (int i = 0; i < n - 1; i++) {
+//       ans = max(ans, a[i] - a[i + 1]);
+//     }
+//     for (int i = 1; i < n; i++) {
+//       ans = max(ans, a[i] - a[0]);
+//     }
+//     for (int i = 0; i < n - 1; i++) {
+//       ans = max(ans, a[n - 1] - a[i]);
+//     }
+//     cout << ans << '\n';
+//   }
 
 //int32_t main() {
 int main() {

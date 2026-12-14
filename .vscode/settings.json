@@ -1,39 +1,34 @@
 {
-  "C_Cpp.errorSquiggles": "enabled",
-  // Disables the pop-up suggestion box as you type
-  // "editor.quickSuggestions": {
-  //   "other": false,
-  //   "comments": false,
-  //   "strings": false
-  // },
-  
-  // Stops suggestions from appearing when you type a dot (.) or arrow (->)
-  //"editor.suggestOnTriggerCharacters": false,
-  
-  // Disables VS Code from guessing words based on other words in your file
-  //"editor.wordBasedSuggestions": "off",
-  
-  // (Optional) If you use GitHub Copilot or other AI tools, this turns off the ghost text
-  //"editor.inlineSuggest.enabled": false,
-  
-  //"scm.diffDecorations": "none",
-  //"git.decorations.enabled": false,
+  "C_Cpp.errorSquiggles": "disabled",
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "on",
+    "strings": "on"
+  },
+  "editor.wordBasedSuggestions": "matchingDocuments",
 
-  // --- NEW SIZING SETTINGS ---
+  "chat.disableAIFeatures": true,
+  "github.copilot.enable": {
+    "*": false
+  },
+  "editor.inlineSuggest.enabled": false,
 
-  // Changes the font size specifically inside the terminal
+  "editor.bracketPairColorization.enabled": false,
 
+  //  Error Lens 
+  "errorLens.enabledDiagnosticLevels": ["error"],
+  "errorLens.followCursor": "allLines",
+  "errorLens.messageBackgroundMode": "none",
+  "errorLens.messageTemplate": "● $message",
+  "errorLens.fontStyleItalic": true,
+  "errorLens.gutterIconsEnabled": true,
+  "errorLens.gutterIconSet": "default",
+  "errorLens.alignMessage": {
+    "useFixedPosition": true,
+    "start": 60,
+    "end": 0,
+    "minimumMargin": 4
+  },
 
-  
-  // "terminal.integrated.tabs.enabled": false,
-  // "terminal.integrated.tabs.showActions": "never",
-  // "terminal.integrated.showExitAlert": false,
-  // "terminal.integrated.enablePersistentSessions": false,
-  // "workbench.panel.showTabs": false,
-  // "workbench.editor.showTabs": "none"
-  
-  
-  "editor.bracketPairColorization.enabled": true,
-  "editor.guides.highlightActiveBracketPair": true,
   
 }

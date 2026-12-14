@@ -38,30 +38,54 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
-void Solve() {
-    int n; int q; cin >> n; cin >> q;
+int n, q;
+const int N = 2e5 + 7;
 
-    vector<ll> arr(n+1, 0);
-    vector<ll> pref(n+1, 0);
-
-    for(int i = 1; i <= n; i++) {
-        cin >> arr[i];
-        pref[i] = pref[i-1] + arr[i];
+int a[N], p[N];
+ 
+void Solve() 
+{
+    cin >> n>> q;
+    
+    for (int i=1; i<=n; i++){
+        cin>>a[i];
+        p[i] = p[i-1] + a[i];
     }
-    ll prefSum = pref[n];
-
-    while(q--) {
-        ll l, r, k; cin >> l >> r >> k;
-
-        ll oldSum = pref[r] - pref[l-1];
-        ll e = (r - l + 1);
-        ll newSum = e * k;
-
-        ll newTotalSum = prefSum - oldSum + newSum;
-
-        cout << (newTotalSum % 2 != 0 ? "YES" : "NO") << '\n';
+    
+    for (int i=1; i<=q; i++){
+        int l, r, k;
+        cin >> l >> r >> k;
+        
+        int sum = (r-l+1) * k + p[l-1] + p[n] - p[r];
+        cout << ((sum & 1) ? "YES" : "NO") << "\n";
     }
+    
 }
+
+// void Solve() {
+//     int n; int q; cin >> n; cin >> q;
+
+//     vector<ll> arr(n+1, 0);
+//     vector<ll> pref(n+1, 0);
+
+//     for(int i = 1; i <= n; i++) {
+//         cin >> arr[i];
+//         pref[i] = pref[i-1] + arr[i];
+//     }
+//     ll prefSum = pref[n];
+
+//     while(q--) {
+//         ll l, r, k; cin >> l >> r >> k;
+
+//         ll oldSum = pref[r] - pref[l-1];
+//         ll e = (r - l + 1);
+//         ll newSum = e * k;
+
+//         ll newTotalSum = prefSum - oldSum + newSum;
+
+//         cout << (newTotalSum % 2 != 0 ? "YES" : "NO") << '\n';
+//     }
+// }
 
 //int32_t main() {
 int main() {

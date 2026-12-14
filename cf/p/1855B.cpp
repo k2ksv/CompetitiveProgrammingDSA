@@ -38,15 +38,26 @@ int x = INT_MIN    //Smallest Possible INTEGER
 int x = INT_MAX    //Largest Possible INTEGER
 */
 
+
 void Solve() {
-    int n; cin >> n;
-    for (int i = 1; ; i++){
-        if (n % i != 0){
-            cout << (i - 1) << "\n";
-            return;
-        }
+    ll n; cin >> n;
+    
+    int ans = 1;
+    while(n % (ans + 1) == 0) {
+        ans++;
     }
+    cout << ans << "\n";
 }
+
+// void Solve() {
+//     int n; cin >> n;
+//     for (int i = 1; ; i++){
+//         if (n % i != 0){
+//             cout << (i - 1) << "\n";
+//             return;
+//         }
+//     }
+// }
 
 int32_t main() {
 // int main() {
